@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voces del Barrio (muestra)</title>
+<link rel="alternate" type="application/rss+xml" title="Voces del Barrio" href="feed.xml">
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#f6f4ef;color:#222;line-height:1.5}
+  header{background:#2f5d62;color:#fff;padding:24px 16px;text-align:center}
+  main{max-width:720px;margin:auto;padding:16px}
+  .ep{background:#fff;border-radius:10px;padding:14px 16px;margin:14px 0;box-shadow:0 1px 3px #0002}
+  .ep h2{font-size:1.1rem;margin:0 0 4px}
+  .ep small{color:#555}
+  audio{width:100%;margin-top:8px}
+  a{color:#1d4e89}
+  footer{text-align:center;padding:20px;color:#555;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Voces del Barrio</h1>
+  <p>Podcast de muestra · Sample podcast</p>
+  <p><a style="color:#fff" href="feed.xml">Suscribirse por RSS / Subscribe via RSS</a></p>
+</header>
+<main>
+  <p id="estado" role="status">Cargando episodios…</p>
+  <div id="lista"></div>
+</main>
+<footer>Sitio estático · sin hosting de pago</footer>
+<script>
+// Respaldo si feed.xml no se puede leer (p. ej. al abrir el archivo sin servidor).
+var RESPALDO = [
+  {titulo:"Episodio 0: prueba técnica de audio",desc:"Diez segundos de tonos para comprobar que el audio se reproduce.",fecha:"Thu, 24 Dec 2026 09:00:00 GMT",audio:"ep000.wav"}
+];
+function pintar(eps){
+  var cont=document.getElementById('lista');
+  cont.textContent='';
+  eps.forEach(function(e){
+    var d=document.createElement('article'); d.className='ep';
+    var h=document.createElement('h2'); h.textContent=e.titulo;
+    var f=document.createElement('small');
+    var dt=new Date(e.fecha); f.textContent=isNaN(dt)?e.fecha:dt.toLocaleDateString('es',{year:'numeric',month:'long',day:'numeric'});
+    var p=document.createElement('p'); p.textContent=e.desc;
+    var a=document.createElement('audio'); a.controls=true; a.preload='none'; a.src=e.audio;
+    a.setAttribute('aria-label','Reproducir '+e.titulo);
+    d.append(h,f,p,a); cont.appendChild(d);
+  });
+  document.getElementById('estado').textContent=eps.length+' episodios';
+}
+function leer(xml){
+  var doc=new DOMParser().parseFromString(xml,'application/xml');
+  if(doc.querySelector('parsererror')) throw new Error('XML inválido');
+  return Array.prototype.map.call(doc.querySelectorAll('item'),function(i){
+    var t=function(s){var n=i.querySelector(s);return n?n.textContent.trim():''};
+    var enc=i.querySelector('enclosure');
+    return {titulo:t('title'),desc:t('description'),fecha:t('pubDate'),audio:enc?enc.getAttribute('url'):''};
+  });
+}
+fetch('feed.xml').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})
+  .then(function(x){var e=leer(x);if(!e.length)throw new Error('vacío');pintar(e)})
+  .catch(function(){pintar(RESPALDO)});
+</script>
+</body>
+</html>

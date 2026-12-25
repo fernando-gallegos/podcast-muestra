@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MUESTRA con datos inventados. Publicada en https://fernando-gallegos.github.io/podcast-muestra/ -->
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:podcast="https://podcastindex.org/namespace/1.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Voces del Barrio (muestra)</title>
+    <link>https://fernando-gallegos.github.io/podcast-muestra/</link>
+    <atom:link href="https://fernando-gallegos.github.io/podcast-muestra/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Podcast de muestra en español: conversaciones breves sobre la vida en comunidad. Datos inventados para probar el feed.</description>
+    <language>es</language>
+    <copyright>© 2026 Voces del Barrio (muestra)</copyright>
+    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <itunes:author>Equipo de muestra</itunes:author>
+    <itunes:owner>
+      <itunes:name>Equipo de muestra</itunes:name>
+      <itunes:email>muestra@example.org</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://fernando-gallegos.github.io/podcast-muestra/portada-1400.jpg"/>
+    <itunes:category text="Society &amp; Culture">
+      <itunes:category text="Documentary"/>
+    </itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <podcast:locked>no</podcast:locked>
+
+    <item>
+      <title>Episodio 0: prueba técnica de audio</title>
+      <description>Diez segundos de tonos para comprobar que el audio se reproduce y que el servidor admite rangos de bytes. (Contenido inventado.)</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <guid isPermaLink="false">voces-del-barrio-ep000-c41e07</guid>
+      <enclosure url="https://fernando-gallegos.github.io/podcast-muestra/ep000.wav" length="80044" type="audio/wav"/>
+      <itunes:duration>00:00:10</itunes:duration>
+      <itunes:episode>0</itunes:episode>
+      <itunes:episodeType>trailer</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
