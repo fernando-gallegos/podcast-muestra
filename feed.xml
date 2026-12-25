@@ -22,16 +22,22 @@
     <itunes:category text="Society &amp; Culture">
       <itunes:category text="Documentary"/>
     </itunes:category>
+    <itunes:category text="Education">
+      <itunes:category text="How To"/>
+    </itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
     <podcast:locked>no</podcast:locked>
 
     <item>
       <title>Episodio 0: prueba técnica de audio</title>
-      <description>Diez segundos de tonos para comprobar que el audio se reproduce y que el servidor admite rangos de bytes. (Contenido inventado.)</description>
+      <link>https://fernando-gallegos.github.io/podcast-muestra/#ep000</link>
+      <description>Diez segundos de audio de prueba para comprobar que se reproduce y que el servidor admite rangos de bytes. (Contenido inventado.)</description>
+      <content:encoded><![CDATA[<p>Diez segundos de audio de prueba para comprobar que se reproduce y que el servidor admite rangos de bytes. <em>Contenido inventado.</em></p>]]></content:encoded>
       <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
       <guid isPermaLink="false">voces-del-barrio-ep000-c41e07</guid>
-      <enclosure url="https://fernando-gallegos.github.io/podcast-muestra/ep000.wav" length="80044" type="audio/wav"/>
+      <enclosure url="https://fernando-gallegos.github.io/podcast-muestra/ep000.mp3" length="79664" type="audio/mpeg"/>
+      <itunes:author>Equipo de muestra</itunes:author>
       <itunes:duration>00:00:10</itunes:duration>
       <itunes:episode>0</itunes:episode>
       <itunes:episodeType>trailer</itunes:episodeType>
